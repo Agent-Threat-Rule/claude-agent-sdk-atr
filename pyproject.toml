@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-agent-sdk-atr"
+version = "0.1.0"
+description = "Agent Threat Rules (ATR) PreToolUse hook for the Claude Agent SDK -- denies tool calls matching prompt injection, jailbreak, tool poisoning, and MCP attack rules."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "ATR Community" }]
+keywords = ["claude", "claude-agent-sdk", "agent-security", "prompt-injection", "mcp-security", "atr", "guardrail"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = ["pyatr>=0.2.6"]
+
+[project.optional-dependencies]
+claude = ["claude-agent-sdk>=0.1.0"]
+dev = ["pytest>=8.0", "claude-agent-sdk>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/Agent-Threat-Rule/claude-agent-sdk-atr"
+"ATR project" = "https://github.com/Agent-Threat-Rule/agent-threat-rules"
+Issues = "https://github.com/Agent-Threat-Rule/claude-agent-sdk-atr/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
